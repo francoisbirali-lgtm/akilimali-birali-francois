@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akilimali Birali François — Civil & Structural Engineer</title>
+
+<style>
+/* ══════════════════════════════════════════
+   RESET & ROOT VARIABLES
+══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --navy:   #0a2342;
+  --blue:   #1e5f8e;
+  --gold:   #f0a500;
+  --gold2:  #e08c00;
+  --light:  #f4f6fb;
+  --border: #e0e7f0;
+  --text:   #3a3a4a;
+  --white:  #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--white);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(10,35,66,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  height: 64px;
+}
+
+.nav-logo {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #a8c8e8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+  background: rgba(240,165,0,0.1);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px; left: 0; right: 0;
+  background: rgba(10,35,66,0.99);
+  padding: 20px;
+  z-index: 999;
+  border-bottom: 2px solid var(--gold);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  color: #a8c8e8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-radius: 4px;
+  transition: all 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.mobile-menu a:hover {
+  color: var(--gold);
+  border-left-color: var(--gold);
+  background: rgba(240,165,0,0.08);
+}
+
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg,
+    #0a2342 0%,
+    #1a3a6b 50%,
+    #1e5f8e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 5% 60px;
+}
+
+/* Animated background circles */
+.hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.06;
+  background: var(--gold);
+  animation: pulse 6s ease-in-out infinite;
+}
+
+.hero-bg-circle:nth-child(1) {
+  width: 600px; height: 600px;
+  top: -200px; right: -200px;
+  animation-delay: 0s;
+}
+
+.hero-bg-circle:nth-child(2) {
+  width: 400px; height: 400px;
+  bottom: -150px; left: -150px;
+  animation-delay: 2s;
+}
+
+.hero-bg-circle:nth-child(3) {
+  width: 250px; height: 250px;
+  top: 50%; left: 10%;
+  animation-delay: 4s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.06; }
+  50% { transform: scale(1.1); opacity: 0.1; }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-photo-wrap {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+  margin: 0 auto 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a3a6b, #1e5f8e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  color: var(--gold);
+  font-weight: 900;
+  box-shadow: 0 0 0 8px rgba(240,165,0,0.15),
+              0 20px 60px rgba(0,0,0,0.4);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(240,165,0,0.15);
+  border: 1px solid rgba(240,165,0,0.4);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+
+.hero-name {
+  font-size: clamp(32px, 6vw, 62px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-name span { color: var(--gold); }
+
+.hero-title {
+  font-size: clamp(14px, 2vw, 18px);
+  color: #a8c8e8;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  color: #7aafd4;
+  font-style: italic;
+  margin-bottom: 36px;
+}
+
+.hero-subtitle strong { color: var(--gold); }
+
+/* Typewriter */
+.typewriter {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 36px;
+  min-height: 28px;
+}
+
+.cursor {
+  display: inline-block;
+  background: var(--gold);
+  width: 2px;
+  height: 1.1em;
+  vertical-align: middle;
+  animation: blink 0.8s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 14px 32px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: var(--gold2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(240,165,0,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  padding: 14px 32px;
+  border-radius: 4px;
+  border: 2px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  color: #7aafd4;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator .arrow-down {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ══════════════════════════════════════════
+   SECTION SHARED STYLES
+══════════════════════════════════════════ */
+section {
+  padding: 90px 5%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(240,165,0,0.1);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(240,165,0,0.3);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.section-title span { color: var(--gold); }
+
+.section-line {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.section-desc {
+  max-width: 600px;
+  margin: 20px auto 0;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ══════════════════════════════════════════
+   ABOUT SECTION
+══════════════════════════════════════════ */
+#about {
+  background: var(--light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-left { text-align: center; }
+
+.about-photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  color: var(--gold);
+  font-weight: 900;
+  margin: 0 auto 24px;
+  box-shadow: 0 20px 60px rgba(10,35,66,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-photo::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--gold);
+}
+
+.about-info-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.about-info-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  padding: 12px 14px;
+  border-radius: 4px;
+  text-align: left;
+}
+
+.about-info-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.about-info-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.about-quote {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--navy);
+  border-left: 4px solid var(--gold);
+  padding-left: 20px;
+  margin-bottom: 24px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.about-text {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-text strong { color: var(--navy); }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.value-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.value-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.value-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.value-desc {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ══════════════════════════════════════════
+   SKILLS SECTION
+══════════════════════════════════════════ */
+#skills {
+  background: var(--white);
+}
+
+.skills-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+/* Skill bars */
+.skill-bar-item {
+  margin-bottom: 20px;
+}
+
+.skill-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.skill-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.skill-pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.skill-bar-outer {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-bar-inner {
+  height: 8px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--navy), var(--blue));
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+/* Language bars */
+.lang-item {
+  margin-bottom: 18px;
+}
+
+.lang-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.lang-name-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-flag { font-size: 18px; }
+
+.lang-badge {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.lang-bar-outer {
+  width: 100%;
+  height: 7px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lang-bar-inner {
+  height: 7px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  width: 0;
+  transition: width 1.5s ease;
+}
+
+/* Software grid */
+.software-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+}
+
+.software-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.sw-card {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 4px;
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.sw-card:hover {
+  border-top-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(10,35,66,0.1);
+}
+
+.sw-card-icon { font-size: 22px; margin-bottom: 6px; }
+
+.sw-card-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.sw-card-cat {
+  font-size: 9px;
+  color: #888;
+  font-style: italic;
+}
+
+/* Soft skills */
+.soft-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.soft-skill-card {
+  background: var(--navy);
+  color: var(--white);
+  padding: 16px 18px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s;
+}
+
+.soft-skill-card:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+
+.soft-skill-icon { font-size: 20px; }
+
+.soft-skill-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════
+   EXPERIENCE SECTION
+══════════════════════════════════════════ */
+#experience {
+  background: var(--light);
+}
+
+.experience-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 50px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--gold),
+    var(--navy)
+  );
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s ease;
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -43px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--navy);
+  z-index: 2;
+}
+
+.timeline-dot.current {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 0 0 5px rgba(240,165,0,0.2);
+}
+
+.timeline-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 0 8px 8px 0;
+  padding: 24px 28px;
+  box-shadow: 0 4px 20px rgba(10,35,66,0.06);
+  transition: all 0.3s;
+}
+
+.timeline-card:hover {
+  box-shadow: 0 8px 40px rgba(10,35,66,0.12);
+  transform: translateX(4px);
+}
+
+.timeline-card.current {
+  border-left-color: var(--gold);
+}
+
+.timeline-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.tl-role {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.tl-badge {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.tl-badge.current {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.tl-company {
+  font-size: 14px;
+  color: var(--blue);
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.tl-location {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 14px;
+}
+
+.tl-bullets {
+  list-style: none;
+  padding: 0;
+}
+
+.tl-bullets li {
+  font-size: 13px;
+  color: var(--text);
+  padding: 4px 0 4px 20px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.tl-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 12px;
+  top: 5px;
+}
+
+/* Extra activity card */
+.extra-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin-top: 40px;
+}
+
+.extra-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+}
+
+/* ══════════════════════════════════════════
+   EDUCATION SECTION
+══════════════════════════════════════════ */
+#education {
+  background: var(--white);
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.edu-card {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--navy);
+  border-radius: 4px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.edu-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+
+.edu-card:hover::before { transform: scaleX(1); }
+.edu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(10,35,66,0.12);
+}
+
+.edu-card.current {
+  border-top-color: var(--gold);
+  background: #fffbf0;
+}
+
+.edu-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.edu-icon { font-size: 28px; }
+
+.edu-badge {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.edu-badge.active {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.edu-degree {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.edu-school {
+  font-size: 13px;
+  color: var(--blue);
+  font-style: italic;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.edu-location {
+  font-size: 12px;
+  color: #888;
+}
+
+/* ══════════════════════════════════════════
+   PROJECTS SECTION
+══════════════════════════════════════════ */
+#projects {
+  background: var(--light);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.project-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 4px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(10,35,66,0.12);
+}
+
+.project-card.featured {
+  border-top-color: var(--gold);
+}
+
+.project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.project-icon { font-size: 28px; }
+
+.project-type {
+  background: var(--light);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.project-meta {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 14px;
+}
+
+.project-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 18px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tag {
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.project-tag.gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ══════════════════════════════════════════
+   CONTACT SECTION
+══════════════════════════════════════════ */
+#contact {
+  background: linear-gradient(135deg,
+    var(--navy) 0%,
+    #1a3a6b 55%,
+    var(--blue) 100%);
+  padding: 90px 5%;
+}
+
+#contact .section-title { color: var(--white); }
+
+#contact .section-desc { color: #a8c8e8; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto 60px;
+}
+
+.contact-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(240,165,0,0.25);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.contact-card:hover {
+  background: rgba(240,165,0,0.12);
+  transform: translateY(-6px);
+}
+
+.contact-card-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.contact-card-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a8c8e8;
+  margin-bottom: 8px;
+}
+
+.contact-card-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  word-break: break-all;
+}
+
+/* References */
+.references-title {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.references-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.ref-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 22px 24px;
+}
+
+.ref-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.ref-role {
+  font-size: 12px;
+  color: #a8c8e8;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.ref-contact {
+  font-size: 12px;
+  color: #d0e4f5;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ref-icon { color: var(--gold); }
+
+/* Closing quote */
+.closing {
+  text-align: center;
+  border-top: 1px solid rgba(240,165,0,0.2);
+  padding-top: 48px;
+}
+
+.closing-quote {
+  font-size: clamp(15px, 2vw, 20px);
+  font-style: italic;
+  color: #a8c8e8;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.9;
+}
+
+.closing-quote strong { color: var(--gold); }
+
+.closing-sig {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7aafd4;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer {
+  background: #060f1e;
+  padding: 20px 5%;
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  border-top: 2px solid var(--gold);
+}
+
+footer span { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   BACK TO TOP
+══════════════════════════════════════════ */
+#backToTop {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(240,165,0,0.5);
+  z-index: 999;
+  transition: all 0.3s;
+  font-weight: 900;
+}
+
+#backToTop:hover {
+  background: var(--gold2);
+  transform: translateY(-3px);
+}
+
+#backToTop.show { display: flex; }
+
+/* ══════════════════════════════════════════
+   ANIMATIONS — FADE IN ON SCROLL
+══════════════════════════════════════════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline { padding-left: 36px; }
+  .timeline-dot { left: -29px; }
+
+  .hero-stats { gap: 24px; }
+
+  section { padding: 70px 5%; }
+
+  .about-info-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-outline { width: 100%; text-align: center; }
+  .education-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    AB<span>F</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"
+       onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero"       onclick="closeMenu()">Home</a>
+  <a href="#about"      onclick="closeMenu()">About</a>
+  <a href="#skills"     onclick="closeMenu()">Skills</a>
+  <a href="#experience" onclick="closeMenu()">Experience</a>
+  <a href="#education"  onclick="closeMenu()">Education</a>
+  <a href="#projects"   onclick="closeMenu()">Projects</a>
+  <a href="#contact"    onclick="closeMenu()">Contact</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-photo-wrap">AB</div>
+
+    <div class="hero-tag">
+      ✦ Civil &amp; Structural Engineer ✦
+    </div>
+
+    <h1 class="hero-name">
+      AKILIMALI BIRALI<br/>
+      <span>FRAN&Ccedil;OIS</span>
+    </h1>
+
+    <div class="hero-title">
+      Civil &amp; Structural Engineer
+    </div>
+
+    <div class="hero-subtitle">
+      MSc. Candidate &mdash;
+      <strong>F&#x131;rat University</strong>,
+      Elaz&#x131;&#287;, T&uuml;rkiye 🇹🇷
+    </div>
+
+    <div class="typewriter">
+      <span id="typeText"></span>
+      <span class="cursor"></span>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">
+        View My Work
+      </a>
+      <a href="#contact" class="btn-outline">
+        Get In Touch
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">15+</div>
+        <div class="hero-stat-label">Software Tools</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Languages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Countries</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="scroll-indicator" onclick="
+    document.getElementById('about')
+    .scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <div class="arrow-down"></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════ -->
+<section id="about">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">✦ Who I Am</div>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+
+    <!-- Left -->
+    <div class="about-left fade-in">
+
+      <div class="about-photo">AB</div>
+      <p style="font-size:11px; color:#888;
+         font-style:italic; margin-bottom:20px;">
+        [ Replace with your professional photo ]
+      </p>
+
+      <div class="about-info-cards">
+        <div class="about-info-card">
+          <div class="about-info-label">Location</div>
+          <div class="about-info-value">
+            Goma, D.R. Congo<br/>
+            Elaz&#x131;&#287;, T&uuml;rkiye
+          </div>
+        </div>
+        <div class="about-info-card">
+          <div class="about-info-label">Status</div>
+          <div class="about-info-value">
+            MSc. In Progress<br/>
+            Available for Projects
+          </div>
+        </div>
+        <div class="about-info-card">
+          <div class="about-info-label">Degree</div>
+          <div class="about-info-value">
+            BSc. Civil Engineering<br/>
+            MSc. (In Progress)
+          </div>
+        </div>
+        <div class="about-info-card">
+          <div class="about-info-label">Languages</div>
+          <div class="about-info-value">
+            French C1 · Turkish C1<br/>
+            English B1 · Kiswahili B1
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right -->
+    <div class="about-right fade-in">
+
+      <div class="about-quote">
+        &ldquo; Engineering, at its core, is about people.
+        And that never leaves my mind. &rdquo;
+      </div>
+
+      <p class="about-text">
+        I am a Civil and Structural Engineer who
+        <strong>genuinely loves what I do</strong>. From analysing
+        complex structures to watching a building rise from the ground
+        up, every stage of the process excites me. I am currently
+        deepening my expertise through a
+        <strong>Master's degree in Civil Engineering Technology
+        at F&#x131;rat University</strong> in Elaz&#x131;&#287;,
+        T&uuml;rkiye — a journey that continues to push my boundaries
+        both technically and personally.
+      </p>
+
+      <p class="about-text">
+        Over the years, I have gained real, hands-on experience working
+        on <strong>structural design, site supervision, and construction
+        projects across Central and East Africa</strong>. I work
+        comfortably with a wide range of structural and BIM software,
+        and I bring particular interest in
+        <strong>seismic design and geotechnical studies</strong>
+        — fields where getting it right truly matters for
+        people's safety.
+      </p>
+
+      <p class="about-text">
+        What drives me beyond the technical side is
+        <strong>people</strong>. I believe the best engineering outcomes
+        come from strong collaboration — listening to architects,
+        understanding contractors, and keeping the end users in mind at
+        every decision.
+      </p>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <div>
+            <div class="value-title">Safety First</div>
+            <div class="value-desc">
+              Non-negotiable commitment to structural safety
+            </div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⭐</div>
+          <div>
+            <div class="value-title">Quality</div>
+            <div class="value-desc">
+              No compromise on engineering standards
+            </div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div>
+            <div class="value-title">Collaboration</div>
+            <div class="value-desc">
+              Best outcomes come from working together
+            </div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📚</div>
+          <div>
+            <div class="value-title">Learning</div>
+            <div class="value-desc">
+              Continuously growing technically & personally
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SKILLS
+══════════════════════════════════════════ -->
+<section id="skills">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">✦ What I Know</div>
+    <h2 class="section-title">
+      Skills &amp; <span>Expertise</span>
+    </h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-container">
+
+    <div class="skills-grid">
+
+      <!-- Technical Skills -->
+      <div class="fade-in">
+        <div class="software-section-title">
+          ⚙️ Technical Skills
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">
+              Structural Analysis &amp; Design
+            </span>
+            <span class="skill-pct">92%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="92"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">Seismic Design</span>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="85"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">
+              Geotechnical Studies
+            </span>
+            <span class="skill-pct">80%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="80"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">
+              Site Supervision
+            </span>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="88"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">
+              Technical Documentation
+            </span>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="90"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">BIM Modelling</span>
+            <span class="skill-pct">82%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="82"></div>
+          </div>
+        </div>
+
+        <div class="skill-bar-item">
+          <div class="skill-bar-header">
+            <span class="skill-name">
+              MATLAB &amp; Numerical Methods
+            </span>
+            <span class="skill-pct">70%</span>
+          </div>
+          <div class="skill-bar-outer">
+            <div class="skill-bar-inner"
+                 data-width="70"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Languages -->
+      <div class="fade-in">
+        <div class="software-section-title">
+          🌍 Languages
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name-text">
+              <span class="lang-flag">🇫🇷</span>
+              French
+            </span>
+            <span class="lang-badge">C1 — Advanced</span>
+          </div>
+          <div class="lang-bar-outer">
+            <div class="lang-bar-inner"
+                 data-width="90"></div>
+          </div>
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name-text">
+              <span class="lang-flag">🇹🇷</span>
+              Turkish
+            </span>
+            <span class="lang-badge">C1 — Advanced</span>
+          </div>
+          <div class="lang-bar-outer">
+            <div class="lang-bar-inner"
+                 data-width="85"></div>
+          </div>
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name-text">
+              <span class="lang-flag">🇬🇧</span>
+              English
+            </span>
+            <span class="lang-badge">B1 — Intermediate</span>
+          </div>
+          <div class="lang-bar-outer">
+            <div class="lang-bar-inner"
+                 data-width="60"></div>
+          </div>
+        </div>
+
+        <div class="lang-item">
+          <div class="lang-header">
+            <span class="lang-name-text">
+              <span class="lang-flag">🇰🇪</span>
+              Kiswahili
+            </span>
+            <span class="lang-badge">B1 — Intermediate</span>
+          </div>
+          <div class="lang-bar-outer">
+            <div class="lang-bar-inner"
+                 data-width="60"></div>
+          </div>
+        </div>
+
+        <div class="software-section-title"
+             style="margin-top:36px">
+          🤝 Soft Skills
+        </div>
+
+        <div class="soft-skills-grid">
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">👑</span>
+            <span class="soft-skill-name">Leadership</span>
+          </div>
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">🧠</span>
+            <span class="soft-skill-name">
+              Analytical Thinking
+            </span>
+          </div>
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">🎨</span>
+            <span class="soft-skill-name">Creativity</span>
+          </div>
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">🤝</span>
+            <span class="soft-skill-name">Teamwork</span>
+          </div>
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">🌍</span>
+            <span class="soft-skill-name">Adaptability</span>
+          </div>
+          <div class="soft-skill-card">
+            <span class="soft-skill-icon">💬</span>
+            <span class="soft-skill-name">Communication</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Software -->
+    <div class="fade-in">
+      <div class="software-section-title">
+        💻 Software Proficiency
+      </div>
+      <div class="software-cards">
+        <div class="sw-card">
+          <div class="sw-card-icon">📐</div>
+          <div class="sw-card-name">AutoCAD</div>
+          <div class="sw-card-cat">Drafting</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">ETABS</div>
+          <div class="sw-card-cat">Structural</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">SAP2000</div>
+          <div class="sw-card-cat">Structural</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">Robot Structural</div>
+          <div class="sw-card-cat">Structural</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🏗️</div>
+          <div class="sw-card-name">Revit Structure</div>
+          <div class="sw-card-cat">BIM</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🏗️</div>
+          <div class="sw-card-name">Tekla Structures</div>
+          <div class="sw-card-cat">BIM</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">Graitec Advance</div>
+          <div class="sw-card-cat">Structural</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">CYPECAD</div>
+          <div class="sw-card-cat">Structural</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📊</div>
+          <div class="sw-card-name">DIANA FEA</div>
+          <div class="sw-card-cat">FEA</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🔩</div>
+          <div class="sw-card-name">IdeaStatica</div>
+          <div class="sw-card-cat">Connections</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🏛️</div>
+          <div class="sw-card-name">ArchiCAD</div>
+          <div class="sw-card-cat">Architecture</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🎨</div>
+          <div class="sw-card-name">SketchUp</div>
+          <div class="sw-card-cat">3D Modelling</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">✨</div>
+          <div class="sw-card-name">Lumion</div>
+          <div class="sw-card-cat">Visualization</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">⛏️</div>
+          <div class="sw-card-name">Deep Excavation</div>
+          <div class="sw-card-cat">Geotechnical</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">📋</div>
+          <div class="sw-card-name">MS Office</div>
+          <div class="sw-card-cat">Productivity</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-card-icon">🔢</div>
+          <div class="sw-card-name">MATLAB</div>
+          <div class="sw-card-cat">Numerical</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     EXPERIENCE
+══════════════════════════════════════════ -->
+<section id="experience">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">✦ My Journey</div>
+    <h2 class="section-title">
+      Professional <span>Experience</span>
+    </h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="experience-container">
+    <div class="timeline">
+
+      <!-- Job 1 — Current -->
+      <div class="timeline-item">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-card current">
+          <div class="timeline-card-header">
+            <div class="tl-role">Structural Engineer</div>
+            <div class="tl-badge current">🟢 Current</div>
+          </div>
+          <div class="tl-company">
+            INUKA — Local Hands and Global Change
+          </div>
+          <div class="tl-location">
+            📍 Goma, D.R. Congo &nbsp;|&nbsp; 2024 – Present
+          </div>
+          <ul class="tl-bullets">
+            <li>Lead structural analysis and design of civil
+            engineering projects, ensuring full compliance with
+            applicable codes and client specifications.</li>
+            <li>Collaborate closely with architects, contractors,
+            and multidisciplinary teams to guarantee design
+            integrity and on-site safety standards.</li>
+            <li>Conduct regular site inspections to evaluate
+            existing structures, identify risks, and enforce
+            regulatory compliance.</li>
+            <li>Produce, review, and maintain comprehensive
+            technical documentation including structural
+            calculation reports, drawings, and specifications.</li>
+            <li>Model, simulate, and optimize structural systems
+            using advanced engineering software (Robot Structural
+            Analysis, ETABS, SAP2000).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Job 2 — Intern -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-card-header">
+            <div class="tl-role">Intern Civil Engineer</div>
+            <div class="tl-badge">2021 – 2022</div>
+          </div>
+          <div class="tl-company">DLM Entreprises</div>
+          <div class="tl-location">
+            📍 Goma, D.R. Congo &nbsp;|&nbsp; 2021 – 2022
+          </div>
+          <ul class="tl-bullets">
+            <li>Assisted senior engineers in the design,
+            analysis, and preparation of structural drawings
+            for various construction projects.</li>
+            <li>Supervised construction sites daily, verifying
+            compliance with approved plans, safety regulations,
+            and technical specifications.</li>
+            <li>Supported quantity surveying activities and
+            contributed to the preparation of technical
+            progress reports.</li>
+            <li>Gained practical experience with AutoCAD and
+            structural design workflows in a professional
+            engineering environment.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Extracurricular -->
+    <div class="extra-card fade-in">
+      <div class="extra-title">
+        🎵 Extracurricular Activity
+      </div>
+      <div class="timeline-card-header"
+           style="margin-bottom:6px">
+        <div class="tl-role"
+             style="font-size:15px">
+          President &amp; Choir Director
+        </div>
+        <div class="tl-badge">2022 – 2023</div>
+      </div>
+      <div class="tl-company">
+        Angel's Voice Choir — INES Ruhengeri
+      </div>
+      <div class="tl-location">
+        📍 Musanze, Rwanda
+      </div>
+      <ul class="tl-bullets">
+        <li>Led and managed a university choir of 30+ active
+        members, demonstrating leadership and team-building.</li>
+        <li>Coordinated Catholic community events, managing
+        logistics and inter-group collaboration.</li>
+        <li>Composed and arranged original liturgical songs;
+        directed rehearsals and public performances.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     EDUCATION
+══════════════════════════════════════════ -->
+<section id="education">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">✦ Academic Background</div>
+    <h2 class="section-title">
+      My <span>Education</span>
+    </h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="education-grid">
+
+    <!-- MSc — Highlighted -->
+    <div class="edu-card current fade-in">
+      <div class="edu-card-top">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-badge active">🟢 In Progress</div>
+      </div>
+      <div class="edu-degree">
+        MSc. Civil Engineering Technology
+      </div>
+      <div class="edu-school">Fırat University</div>
+      <div class="edu-location">
+        📍 Elazığ, Türkiye 🇹🇷
+        &nbsp;|&nbsp; 2024 – Present
+      </div>
+    </div>
+
+    <!-- BSc -->
+    <div class="edu-card fade-in">
+      <div class="edu-card-top">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-badge">2022 – 2024</div>
+      </div>
+      <div class="edu-degree">
+        BSc. Civil Engineering
+      </div>
+      <div class="edu-school">INES Ruhengeri</div>
+      <div class="edu-location">
+        📍 Musanze, Rwanda
+        &nbsp;|&nbsp; March 2022 – October 2024
+      </div>
+    </div>
+
+    <!-- Advanced Diploma -->
+    <div class="edu-card fade-in">
+      <div class="edu-card-top">
+        <div class="edu-icon">📜</div>
+        <div class="edu-badge">2018 – 2021</div>
+      </div>
+      <div class="edu-degree">
+        Advanced Diploma in Construction Technology
+      </div>
+      <div class="edu-school">ULK Polytechnic Institute</div>
+      <div class="edu-location">
+        📍 Kigali, Rwanda
+        &nbsp;|&nbsp; Sept 2018 – Dec 2021
+      </div>
+    </div>
+
+    <!-- High School -->
+    <div class="edu-card fade-in">
+      <div class="edu-card-top">
+        <div class="edu-icon">🏫</div>
+        <div class="edu-badge">2012 – 2018</div>
+      </div>
+      <div class="edu-degree">
+        High School Diploma in Construction
+      </div>
+      <div class="edu-school">
+        École du Cinquantenaire
+      </div>
+      <div class="edu-location">
+        📍 Goma, D.R. Congo
+        &nbsp;|&nbsp; Sept 2012 – Aug 2018
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════ -->
+<section id="projects">
+
+  <div class="section-header fade-in">
+    <div class="section-tag">✦ My Work</div>
+    <h2 class="section-title">
+      Projects &amp; <span>Works</span>
+    </h2>
+    <div class="section-line"></div>
+    <p class="section-desc">
+      Selected projects from professional practice and
+      academic study. Add your own real project details,
+      photos and results.
+    </p>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card featured fade-in">
+      <div class="project-card-top">
+        <div class="project-icon">🏗️</div>
+        <div class="project-type">Featured</div>
+      </div>
+      <div class="project-title">
+        Residential Building — Structural Design
+      </div>
+      <div class="project-meta">
+        📍 Goma, D.R. Congo &nbsp;|&nbsp;
+        📅 2024 &nbsp;|&nbsp;
+        🏢 INUKA
+      </div>
+      <div class="project-desc">
+        Full structural design of a multi-storey residential
+        building including foundation analysis, column and
+        beam sizing, slab design, and seismic load
+        considerations in accordance with applicable codes.
+        <br/><br/>
+        <em style="color:#aaa;">
+          [ Add project photos, drawings or key results here ]
+        </em>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag gold">Seismic Design</span>
+        <span class="project-tag">ETABS</span>
+        <span class="project-tag">SAP2000</span>
+        <span class="project-tag">AutoCAD</span>
+        <span class="project-tag">RC Structure</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-top">
+        <div class="project-icon">🏢</div>
+        <div class="project-type">Professional</div>
+      </div>
+      <div class="project-title">
+        Commercial Structure — Site Supervision
+      </div>
+      <div class="project-meta">
+        📍 Goma, D.R. Congo &nbsp;|&nbsp;
+        📅 2024 &nbsp;|&nbsp;
+        🏢 INUKA
+      </div>
+      <div class="project-desc">
+        Supervised the construction of a commercial facility
+        ensuring compliance with structural drawings, safety
+        regulations, and technical specifications throughout
+        all construction phases.
+        <br/><br/>
+        <em style="color:#aaa;">
+          [ Add project photos or description here ]
+        </em>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">Site Supervision</span>
+        <span class="project-tag">Quality Control</span>
+        <span class="project-tag">Safety</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-card-top">
+        <div class="project-icon">🔧</div>
+        <div class="project-type">Internship</div>
+      </div>
+      <div class="project-title">
+        Internship Project — DLM Entreprises
+      </div>
+      <div class="project-meta">
+        📍 Goma, D.R. Congo &nbsp;|&nbsp;
+        📅 2021 – 2022 &nbsp;|&nbsp;
+        🏢 DLM Entreprises
+      </div>
+      <div class="project-desc">
+        Assisted in design and structural analysis of civil
+        engineering projects, prepared technical drawings
+        using AutoCAD, and supported site supervision
+        activities.
+        <br/><br/>
+        <em style="color:#aaa;">
+          [ Add project name, photos or outcomes here ]
+        </em>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag">AutoCAD</span>
+        <span class="project-tag">Structural Drawing</span>
+        <span class="project-tag">Site Inspection</span>
+      </div>
+    </div>
+
+    <div class="project-card featured fade-in">
+      <div class="project-card-top">
+        <div class="project-icon">🎓</div>
+        <div class="project-type">Academic</div>
+      </div>
+      <div class="project-title">
+        BSc. Final Year Project — INES Ruhengeri
+      </div>
+      <div class="project-meta">
+        📍 Musanze, Rwanda &nbsp;|&nbsp;
+        📅 2024 &nbsp;|&nbsp;
+        🏫 INES Ruhengeri
+      </div>
+      <div class="project-desc">
+        Bachelor's final year research and design project.
+        Involved structural modelling, analysis, and
+        presentation of findings.
+        <br/><br/>
+        <em style="color:#aaa;">
+          [ Replace with your actual thesis title, topic,
+          methodology and key findings ]
+        </em>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag gold">Final Year Project</span>
+        <span class="project-tag">Research</span>
+        <span class="project-tag">Structural Modelling</span>
+      </div>
+    </div>
+
+    <div class="project-card featured fade-in"
+         style="grid-column: span 1;">
+      <div class="project-card-top">
+        <div class="project-icon">🔬</div>
+        <div class="project-type">In Progress</div>
+      </div>
+      <div class="project-title">
+        MSc. Research — Fırat University 🇹🇷
+      </div>
+      <div class="project-meta">
+        📍 Elazığ, Türkiye &nbsp;|&nbsp;
+        📅 2024 – Present &nbsp;|&nbsp;
+        🏫 Fırat University
+      </div>
+      <div class="project-desc">
+        Currently pursuing advanced research as part of the
+        Master's programme in Civil Engineering Technology
+        at Fırat University. Research area to be updated.
+        <br/><br/>
+        <em style="color:#aaa;">
+          [ Add your MSc. thesis topic, research question,
+          methodology and preliminary findings here ]
+        </em>
+      </div>
+      <div class="project-tags">
+        <span class="project-tag gold">MSc. Research</span>
+        <span class="project-tag gold">🟢 In Progress</span>
+        <span class="project-tag">Fırat University</span>
+        <span class="project-tag">Türkiye</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════ -->
+<section id="contact">
+
+  <div class="section-header fade-in">
+    <div class="section-tag"
+         style="background:rgba(240,165,0,0.15);
+                border-color:rgba(240,165,0,0.4);">
+      ✦ Let's Connect
+    </div>
+    <h2 class="section-title">
+      Get In <span>Touch</span>
+    </h2>
+    <div class="section-line"></div>
+    <p class="section-desc">
+      Open to structural engineering projects,
+      collaborations, and professional opportunities
+      worldwide.
+    </p>
+  </div>
+
+  <div class="contact-grid fade-in">
+
+    <a class="contact-card"
+       href="tel:+243985858194">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Phone (DRC)</div>
+      <div class="contact-card-value">+243 985 858 194</div>
+    </a>
+
+    <a class="contact-card"
+       href="tel:+250783709356">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Phone (Rwanda)</div>
+      <div class="contact-card-value">+250 783 709 356</div>
+    </a>
+
+    <a class="contact-card"
+       href="mailto:francoisbirali@gmail.com">
+      <div class="contact-card-icon">✉️</div>
+      <div class="contact-card-label">Email</div>
+      <div class="contact-card-value">
+        francoisbirali@gmail.com
+      </div>
+    </a>
+
+    <a class="contact-card"
+       href="https://linkedin.com/in/akilimali-birali-francois"
+       target="_blank">
+      <div class="contact-card-icon">💼</div>
+      <div class="contact-card-label">LinkedIn</div>
+      <div class="contact-card-value">
+        akilimali-birali-francois
+      </div>
+    </a>
+
+    <a class="contact-card" href="#">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-label">Location</div>
+      <div class="contact-card-value">
+        Goma, DRC &amp; Elazığ, Türkiye
+      </div>
+    </a>
+
+  </div>
+
+  <!-- References -->
+  <div class="references-title fade-in">
+    👥 Professional References
+  </div>
+
+  <div class="references-grid fade-in">
+
+    <div class="ref-card">
+      <div class="ref-name">Jonas Ahadi Mukengere</div>
+      <div class="ref-role">
+        CEO &amp; Architect — INUKA<br/>
+        Goma, D.R. Congo
+      </div>
+      <div class="ref-contact">
+        <span class="ref-icon">📞</span>
+        +243 994 887 313
+      </div>
+      <div class="ref-contact">
+        <span class="ref-icon">✉️</span>
+        jonasahadi12@gmail.com
+      </div>
+    </div>
+
+    <div class="ref-card">
+      <div class="ref-name">Samson Mikindi</div>
+      <div class="ref-role">
+        CEO — DLM Entreprises<br/>
+        Goma, D.R. Congo
+      </div>
+      <div class="ref-contact">
+        <span class="ref-icon">📞</span>
+        +243 991 699 766
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Closing -->
+  <div class="closing fade-in">
+    <div class="closing-quote">
+      &ldquo; Engineering, at its core, is about
+      <strong>people</strong>. Every structure I design,
+      every site I walk, every calculation I make — is
+      ultimately in service of the
+      <strong>humans</strong> who will live, work and
+      thrive within what we build. &rdquo;
+    </div>
+    <div class="closing-sig">
+      — Akilimali Birali François
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <p>
+    &copy; 2025
+    <span>Akilimali Birali François</span>
+    &nbsp;|&nbsp; Civil &amp; Structural Engineer
+    &nbsp;|&nbsp;
+    Designed with ❤️ in Türkiye 🇹🇷
+  </p>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop"
+        onclick="window.scrollTo(
+          {top:0,behavior:'smooth'})">
+  ↑
+</button>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+
+/* ── Typewriter ── */
+const phrases = [
+  "Structural Analysis & Design",
+  "Seismic Engineering",
+  "BIM & 3D Modelling",
+  "Site Supervision",
+  "Geotechnical Studies",
+  "MSc. Candidate — Fırat University 🇹🇷"
+];
+
+let pIdx = 0, cIdx = 0, deleting = false;
+const el = document.getElementById('typeText');
+
+function type() {
+  const current = phrases[pIdx];
+  if (!deleting) {
+    el.textContent = current.substring(0, ++cIdx);
+    if (cIdx === current.length) {
+      deleting = true;
+      setTimeout(type, 1800);
+      return;
+    }
+  } else {
+    el.textContent = current.substring(0, --cIdx);
+    if (cIdx === 0) {
+      deleting = false;
+      pIdx = (pIdx + 1) % phrases.length;
+    }
+  }
+  setTimeout(type, deleting ? 60 : 90);
+}
+type();
+
+/* ── Navbar active link on scroll ── */
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80)
+      current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current)
+      a.classList.add('active');
+  });
+
+  /* Back to top */
+  const btn = document.getElementById('backToTop');
+  if (window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+/* ── Fade in on scroll ── */
+const faders = document.querySelectorAll('.fade-in');
+const timelineItems =
+  document.querySelectorAll('.timeline-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+faders.forEach(f => observer.observe(f));
+timelineItems.forEach(t => observer.observe(t));
+
+/* ── Animate skill bars ── */
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const bars = e.target.querySelectorAll(
+        '.skill-bar-inner, .lang-bar-inner'
+      );
+      bars.forEach(bar => {
+        const w = bar.getAttribute('data-width');
+        if (w) bar.style.width = w + '%';
+      });
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll(
+  '#skills .skills-container'
+).forEach(c => barObserver.observe(c));
+
+/* ── Mobile menu ── */
+function toggleMenu() {
+  document.getElementById('mobileMenu')
+    .classList.toggle('open');
+}
+
+function closeMenu() {
+  document.getElementById('mobileMenu')
+    .classList.remove('open');
+}
+
+/* Close menu on outside click */
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  if (!menu.contains(e.target) &&
+      !ham.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+</script>
+</body>
+</html>
